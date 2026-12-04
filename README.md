@@ -101,17 +101,17 @@ python train_benchmark.py --data <release> --video-frames video_frames --out run
 
 The same protocol is used for every model.
 
-**Preprocessing.** Each CSV stream is interpolated onto a uniform 20 Hz grid using `time_s`, low-pass filtered with a zero-phase fourth-order Butterworth filter at 4 Hz, and decimated to 10 Hz. All trials, including the *Drowsy* trials whose logs have an effective rate of about 11 Hz, therefore carry the same 0–4 Hz band. Yaw rate is computed from the unwrapped yaw angle. Video frames (5 fps, 64×64 grayscale) are resized to 48×48 pixels with area interpolation; a 10 s clip is subsampled to 25 frames (2.5 fps). Each video covers the logged duration of its trial, and CSV time is mapped linearly onto video time.
+**Preprocessing:** Each CSV stream is interpolated onto a uniform 20 Hz grid using `time_s`, low-pass filtered with a zero-phase fourth-order Butterworth filter at 4 Hz, and decimated to 10 Hz. All trials, including the *Drowsy* trials whose logs have an effective rate of about 11 Hz, therefore carry the same 0–4 Hz band. Yaw rate is computed from the unwrapped yaw angle. Video frames (5 fps, 64×64 grayscale) are resized to 48×48 pixels with area interpolation; a 10 s clip is subsampled to 25 frames (2.5 fps). Each video covers the logged duration of its trial, and CSV time is mapped linearly onto video time.
 
-**Windows.** 10 s windows with a 5 s stride. Each window carries the label of its trial (the induced condition).
+**Windows:** 10 s windows with a 5 s stride. Each window carries the label of its trial (the induced condition).
 
-**Within-subject protocol.** In every trial, windows lying entirely in the first 70 % of the trial are used for training, those in the 70–85 % segment for validation, and those in the last 15 % for testing. Windows crossing a boundary are discarded, so no window appears in two splits (5,548 / 962 / 962 windows).
+**Within-subject protocol:** In every trial, windows lying entirely in the first 70 % of the trial are used for training, those in the 70–85 % segment for validation, and those in the last 15 % for testing. Windows crossing a boundary are discarded, so no window appears in two splits (5,548 / 962 / 962 windows).
 
-**Cross-subject protocol.** Participants are divided into five disjoint folds (`GroupKFold`); in each fold, three of the training participants are held out for validation, and all windows of the test participants are evaluated (8,047 windows over the five folds). `--cross loso` switches to leave-one-subject-out.
+**Cross-subject protocol:** Participants are divided into five disjoint folds (`GroupKFold`); in each fold, three of the training participants are held out for validation, and all windows of the test participants are evaluated (8,047 windows over the five folds). `--cross loso` switches to leave-one-subject-out.
 
-**Normalization.** Sequence inputs are z-scored per channel with statistics of the training windows. For the mean-removed inputs (`_dm`), each channel's mean is subtracted per window before z-scoring; this removes recording-specific offsets such as the PPG signal level, which depends on sensor contact. Video pixels are scaled as (x/255 − 0.5)/0.25.
+**Normalization:** Sequence inputs are z-scored per channel with statistics of the training windows. For the mean-removed inputs (`_dm`), each channel's mean is subtracted per window before z-scoring; this removes recording-specific offsets such as the PPG signal level, which depends on sensor contact. Video pixels are scaled as (x/255 − 0.5)/0.25.
 
-**Model selection.** Hyperparameters of each encoder are selected on the within-subject validation split with seed 0 and then used in both protocols. Every run keeps the checkpoint with the best validation macro-F1, and the test split is evaluated once per run. Within-subject results are reported as mean ± SD over three seeds, cross-subject results as mean ± SD over the five folds (one seed per fold).
+**Model selection:** Hyperparameters of each encoder are selected on the within-subject validation split with seed 0 and then used in both protocols. Every run keeps the checkpoint with the best validation macro-F1, and the test split is evaluated once per run. Within-subject results are reported as mean ± SD over three seeds, cross-subject results as mean ± SD over the five folds (one seed per fold).
 
 ### Input groups (stage 1)
 
