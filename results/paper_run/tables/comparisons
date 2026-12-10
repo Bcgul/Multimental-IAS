@@ -1,7 +1,0 @@
-protocol,metric,model_a,value_a,model_b,value_b,difference,a_better_in_folds
-cross,f1,tel_ctx,0.532,tel,0.408,0.124,5 of 5
-cross,f1,tel+physdm,0.485,tel,0.408,0.077,5 of 5
-cross,f1,tel+physdm+video,0.489,tel+physdm,0.485,0.003,2 of 5
-within,f1,tel+physdm,0.758,eeg_dm,0.601,0.157,
-cross,acc,ppg_dm,31.2,ppg,15.7,15.4,5 of 5
-cross,f1,tel+physdm,0.485,tel+physdm (late fusion),0.447,0.038,4 of 5
