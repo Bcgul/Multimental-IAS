@@ -1,0 +1,18 @@
+model,group,input,within_runs,within_acc,within_f1,cross_runs,cross_acc,cross_f1
+tel,Telemetry,Dynamics,3,52.1 ± 2.6,0.524 ± 0.027,5,40.8 ± 5.3,0.408 ± 0.050
+tel_ctx,Telemetry,Dynamics + scenario,3,64.9 ± 1.4,0.648 ± 0.013,5,54.0 ± 7.8,0.532 ± 0.056
+tel_all,Telemetry,Dynamics + scenario + position,3,66.3 ± 0.9,0.661 ± 0.009,5,52.3 ± 6.9,0.519 ± 0.049
+eeg,Physiology,EEG,3,69.3 ± 1.8,0.692 ± 0.017,5,25.9 ± 6.0,0.253 ± 0.060
+ppg,Physiology,PPG,3,80.7 ± 0.2,0.804 ± 0.001,5,15.7 ± 1.4,0.140 ± 0.029
+phys,Physiology,EEG + PPG,3,89.7 ± 0.5,0.898 ± 0.005,5,19.6 ± 4.6,0.184 ± 0.037
+eeg_dm,Physiology,EEG (m.-r.),3,60.3 ± 2.2,0.601 ± 0.022,5,28.7 ± 4.6,0.266 ± 0.044
+ppg_dm,Physiology,PPG (m.-r.),3,47.0 ± 1.4,0.455 ± 0.009,5,31.2 ± 3.8,0.276 ± 0.044
+phys_dm,Physiology,EEG + PPG (m.-r.),3,59.5 ± 0.9,0.587 ± 0.012,5,29.2 ± 3.0,0.261 ± 0.036
+video,Video,48x48 grayscale,3,86.7 ± 5.9,0.866 ± 0.060,5,30.8 ± 4.5,0.241 ± 0.071
+tel+phys,Fusion,Telemetry + EEG/PPG,3,91.6 ± 1.0,0.916 ± 0.009,5,34.1 ± 7.6,0.323 ± 0.079
+tel+physdm,Fusion,Telemetry + EEG/PPG (m.-r.),3,76.0 ± 0.8,0.758 ± 0.008,5,49.3 ± 5.1,0.485 ± 0.048
+tel+video,Fusion,Telemetry + video,3,91.5 ± 2.3,0.915 ± 0.023,5,46.5 ± 4.9,0.444 ± 0.041
+phys+video,Fusion,EEG/PPG + video,3,97.9 ± 0.7,0.979 ± 0.008,5,34.7 ± 6.2,0.312 ± 0.060
+tel+phys+video,Fusion,Telemetry + EEG/PPG + video,3,97.7 ± 0.4,0.977 ± 0.004,5,42.4 ± 11.1,0.392 ± 0.115
+tel+physdm+video,Fusion,Telemetry + EEG/PPG (m.-r.) + video,3,94.0 ± 1.9,0.939 ± 0.020,5,50.5 ± 5.0,0.489 ± 0.046
+telctx+phys+video,Fusion,Telemetry + scenario + EEG/PPG + video,3,97.7 ± 0.4,0.978 ± 0.004,5,48.5 ± 9.4,0.441 ± 0.092
